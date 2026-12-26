@@ -2,7 +2,7 @@
 
 **A longitudinal technical SEO case study**
 
-Donya Keshavarz · Research in progress · v0.1.0 (initial research edition)
+Donya Keshavarz · Research in progress · v0.1.2 (expanded monitoring scope)
 
 > **Interim result:** Three of seven monitored URLs were reported indexed at the final checkpoint. The primary indexing problem remains unresolved, and no definitive root cause has been established.
 
@@ -16,13 +16,16 @@ The documented investigation identified real technical defects, recorded remedia
 
 | Metric | Recorded result |
 | --- | ---: |
-| Elapsed monitoring period | 146 days |
-| Distinct monitoring checkpoints | 34 |
-| Observation rows | 35 |
+| Overall research period | 209 elapsed days (from 31 May 2026) |
+| Structured diagnostic monitoring | 146 elapsed days (from 2 August 2026) |
+| Distinct structured monitoring checkpoints | 34 |
+| Structured observation rows | 35 |
 | URLs tracked by the final checkpoint | 7 |
 | Reported indexed at the final checkpoint | 3 / 7 (42.9%) |
 | Indexed original child pages | 1 / 4 (25%) |
 | Confirmed root cause | Not established |
+
+The exploratory monitoring phase began on 31 May 2026, using Google search-result checks to identify possible indexing problems. Detailed URL Inspection status recording began on 2 August 2026. The two sources overlap in calendar time and are not interchangeable: search-result non-observation is not proof of exclusion from the index. The 34 checkpoints and 35 observation rows refer only to the structured seven-URL dataset. Day 0 in that dataset and its visualizations is 2 August 2026, 63 days after the start of exploratory monitoring.
 
 The percentages describe only the monitored cohort. One page was added later; these are not site-wide indexing rates.
 
@@ -38,6 +41,12 @@ The percentages describe only the monitored cohort. One page was added later; th
 - A later-added page retained a historical 404 in its stored inspection report despite a successful live test.
 
 None of these observations independently establishes which intervention caused an indexing outcome.
+
+## Additional research direction: the `/services/` path
+
+The exploratory monitoring register (beginning 31 May 2026) and the author's reported relocation of selected landing pages provide supplementary evidence for investigating a possible difference in crawling and indexing associated with the `/services/` path group. The destination URLs were recorded as indexed at the next dated observation after a recorded indexing request. At the time of the supplemental review, the author reports that all currently active, index-intended URLs outside the affected group are indexed and that new or updated pages outside it generally obtain indexing quickly. This current operational observation is author-reported, not independently verified by a contemporary site-wide inventory. The older register records some historical search-result non-observations outside the affected group; these do not establish either an exact historical URL Inspection category or present exclusion from the index. Prior indexing of relocated content was not uniformly absent.
+
+This is a within-site observational association. Changes in URL identity, prior indexing history, canonical and redirect signals, discovery paths, and request timing could explain the observations. The literal directory label `services` is a distinct, unestablished hypothesis; the evidence does not show that Google refuses to crawl that word or directory. The primary seven-URL dataset and its cutoff are unchanged. See [comparative analysis](CASE-STUDY.md#6-comparative-analysis).
 
 ## Explore the research
 
@@ -55,10 +64,18 @@ None of these observations independently establishes which intervention caused a
 
 ## Research integrity and confidentiality
 
-The website identity, actual URLs, calendar dates, raw logs, operational configuration and commercial targeting details are withheld. The public dataset uses stable coded page identifiers and relative monitoring days. This approach limits direct disclosure but does not guarantee that the site cannot be inferred from the author's professional affiliations or the published research pattern.
+The website identity, full page URLs, child slugs, other path names, calendar dates other than the two disclosed phase-start dates, raw logs, operational configuration and commercial targeting details are withheld. Only the parent path prefix `/services/` is disclosed because it is directly relevant to the stated hypothesis. The public dataset uses stable coded page identifiers and relative monitoring days. This approach limits direct disclosure but does not guarantee that the site cannot be inferred from the author's professional affiliations or the published research pattern.
 
 This edition is derived from the author's historical research records. It does not claim independent re-execution of historical tests or external peer review. Figures are derived visualizations, not original Search Console screenshots.
 
 No ranking, traffic, conversion or business-performance improvement is asserted. The research remains in progress.
 
 **Author:** Donya Keshavarz
+
+## Copyright
+
+© 2026 Donya Keshavarz. All rights reserved.
+
+This research, its original analysis, and written documentation are authored by Donya Keshavarz. Publication of anonymized organizational data does not imply ownership of the underlying proprietary data.
+
+See [copyright notice](COPYRIGHT.md).

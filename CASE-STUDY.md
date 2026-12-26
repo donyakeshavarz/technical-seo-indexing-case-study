@@ -7,13 +7,15 @@
 | Author | Donya Keshavarz |
 | Design | Longitudinal observational case study |
 | Technical context | Custom-built, server-rendered PHP-based website |
-| Monitoring baseline | Relative day 0 |
-| Final recorded checkpoint in this edition | Relative day 146 |
-| Monitoring record | 34 distinct checkpoints; 35 observation rows |
+| Overall research period | 209 elapsed days; exploratory monitoring began 31 May 2026 |
+| Structured monitoring baseline | 2 August 2026; structured relative day 0 |
+| Final recorded checkpoint in this edition | Structured day 146; overall research day 209 |
+| Structured monitoring record | 34 distinct checkpoints; 35 observation rows |
 | Status | Research in progress |
 | Confirmed root cause | Not established |
+| Edition | v0.1.2 — expanded monitoring scope |
 
-> This de-identified edition documents an unfinished technical investigation. Website identifiers, calendar dates, raw logs, private operational details and commercial targeting are withheld. It reports historical findings with their evidentiary limits, not a definitive explanation of Google's indexing decisions.
+> This de-identified edition documents an unfinished technical investigation. Website identifiers, full page URLs, child slugs, other path names, calendar dates other than the two disclosed phase-start dates, raw logs, private operational details and commercial targeting are withheld. The parent path prefix `/services/` is the sole disclosed path name, for evaluating the stated hypothesis. It reports historical findings with their evidentiary limits, not a definitive explanation of Google's indexing decisions.
 
 ## Contents
 
@@ -32,7 +34,7 @@
 
 ## 1. Executive summary
 
-The study began with a persistent indexing problem affecting a group of commercial landing pages. Several URLs were accessible from navigation, appeared in reviewed sitemaps, returned successful responses in sampled technical checks, and passed live URL Inspection tests. Yet stored Google Search Console reports repeatedly indicated that some were unknown to Google or discovered but not currently indexed.
+Exploratory monitoring began on 31 May 2026, using Google search-result observations to identify whether there was a recurring indexing-related problem. Once the issue warranted a focused technical investigation, structured monitoring of specific URL Inspection statuses began on 2 August 2026. The overall documented research period spans 209 elapsed days; the detailed structured series spans 146 elapsed days. The study identified a persistent indexing problem affecting a group of commercial landing pages. Several URLs were accessible from navigation, appeared in reviewed sitemaps, returned successful responses in sampled technical checks, and passed live URL Inspection tests. Yet stored Google Search Console reports repeatedly indicated that some were unknown to Google or discovered but not currently indexed.
 
 The investigation centered on a question that a successful HTTP response alone cannot resolve: were these URLs receiving insufficient normal Search crawling, or were they receiving crawl and processing activity that was not adequately captured by the available evidence, followed by canonical or indexing decisions?
 
@@ -50,6 +52,8 @@ By the final checkpoint, three of seven tracked URLs were reported indexed. One 
 | Later-added child with historical 404 | 1 |
 
 The denominators reflect different research cohorts. None represents the indexing rate of the entire website. No single causal explanation has been demonstrated.
+
+A review of the exploratory monitoring register and author-reported URL relocations motivates an additional hypothesis: the unresolved behavior may be associated with the `/services/` URL path group. This is a more focused research direction, not a confirmed cause. The supplemental record is not pooled with the primary cohort or used to change its denominators.
 
 ## 2. Problem definition and study cohort
 
@@ -69,7 +73,7 @@ The original investigation focused on a parent landing-page hub, four child page
 | P06 | Related landing page; canonical recovery | Indexed |
 | P07 | Later-added child; historical unavailable response | Stored 404 |
 
-The actual URL mapping is not included. The pages were not selected as a random or representative sample of all URLs. P05 is useful for comparison but is not an experimental control; the pages differ in their histories, content, and linking conditions. P07 presents a distinct historical availability scenario.
+The parent hub is in the `/services/` path group; the full URL mapping and child slugs are not included. The pages were not selected as a random or representative sample of all URLs. P05 is useful for comparison but is not an experimental control; the pages differ in their histories, content, and linking conditions. P07 presents a distinct historical availability scenario.
 
 ### 2.2 Initial symptom
 
@@ -84,6 +88,7 @@ A site's internal links and sitemap also establish potential discovery paths rat
 3. Do access logs cover the relevant request types, and can verified normal Search crawling be identified separately from diagnostic fetches?
 4. Can different recorded outcomes within the same website narrow the hypotheses?
 5. What limitations prevent independent attribution of observed indexing changes to a particular remediation?
+6. Is the observed difference in crawl and index outcomes associated with membership in the `/services/` path group, and can that association be distinguished from URL history, discovery signals, and other concurrent factors?
 
 ## 3. Research framework
 
@@ -97,7 +102,9 @@ Three levels of evidence are distinguished:
 - **Comparative observations:** differences between URLs and page roles within the investigated website.
 - **External references:** official Google documentation supporting the interpretation of diagnostic tools and search behavior. General documentation cannot establish the root cause of an individual site's indexing problem.
 
-The systematic monitoring record begins on relative day 0. Initial work predates this baseline, so individual early checks are described by phase rather than assigned invented times. The record contains 34 distinct checkpoints across 146 elapsed days and 35 observation rows because one URL has two recorded states at the same checkpoint.
+The research has two evidence phases. Exploratory monitoring began on 31 May 2026 using search-result checks, before the investigator began recording detailed URL Inspection categories. The manually maintained historical register uses explicitly dated observations and extends into the later period. On 2 August 2026, 63 elapsed days after the start of exploratory monitoring, the structured diagnostic baseline was established. The structured record contains 34 distinct checkpoints across 146 elapsed days and 35 observation rows because one URL has two recorded states at the same checkpoint. The overall research interval is 209 elapsed days; the structured-day axis is unchanged. Some dates overlap between the sources and must not be double-counted.
+
+The exploratory label `De index` was used by the author when a URL was not observed in Google search results. It does not establish that the URL was previously indexed, was removed from the index, or had any particular URL Inspection status. A precise historical inspection category cannot be assigned retrospectively from search-result absence alone. Google documents the retrieval limitations of search-result checks [10].
 
 The status codes are categorical rather than numerical stages. See the [dataset dictionary](data/README.md) for definitions, missing-value treatment and the qualifications attached to the intra-checkpoint observations.
 
@@ -202,7 +209,7 @@ The ordering of a request and a subsequent report change cannot establish causat
 
 ![Indexing history by anonymized page, relative monitoring day and categorical status](figures/indexing-status-heatmap.png)
 
-The [indexing-history CSV](data/indexing-history.csv) reproduces all 35 rows of the documented monitoring table using the original categorical values, stable page IDs and relative elapsed days. No calendar dates or actual addresses are included.
+The [indexing-history CSV](data/indexing-history.csv) reproduces all 35 rows of the structured diagnostic monitoring table using the original categorical values, stable page IDs and relative elapsed days from 2 August 2026. The earlier exploratory register is not merged into this CSV because it uses a different observation method. No individual calendar dates or actual addresses are included in the CSV itself.
 
 | ID | Baseline record | First indexed observation | Final record |
 | --- | --- | --- | --- |
@@ -233,6 +240,33 @@ The [relative timeline](docs/research-timeline.md) explains the selected milesto
 | P07 | Stored 404 and successful live inspection | Historical report and current tested availability can differ | Current persistent HTTP 404 or the same cause as its siblings |
 
 The within-site comparison helps narrow hypotheses but cannot isolate causal effects. Pages differ in their historical URLs, content and linking conditions. The dataset contains observations, not independently controlled experiments.
+
+### 6.1 Supplementary evidence: the `/services/` path and URL relocation
+
+**Research question.** Do otherwise accessible pages within the `/services/` path group show persistently different crawl or indexing outcomes from comparable pages outside that group?
+
+The exploratory monitoring register, beginning 31 May 2026, records multiple dated observations on a broader set of URLs. The author supplied this register for review and reported relocating selected landing pages from the `/services/` path group to another, undisclosed path group on the same website. The destination URL entries are marked with an indexing-request status and then with a reported indexed/search-visibility status at the next explicitly dated observation. These coarse historical labels are not preserved URL Inspection categories. This is recorded temporal proximity, not a measured indexing latency or independent verification of the moment of index inclusion.
+
+The exploratory register provides valid historical observations of search-result presence or absence and recorded actions, with manually recorded categories and incomplete coverage. The author did not preserve precise URL Inspection categories during the exploratory phase. The `De index` label means not observed in search results, rather than confirmed de-indexing. The historical labels are not mapped to the later structured categorical codes. Undated columns and ambiguous labels are excluded from this comparison; an indexing request is treated as an action, and missing entries are not taken to indicate exclusion. The register is not merged with the structured P01–P07 inspection dataset. Full page URLs, child slugs, other path names, individual observation dates, row-level records and additional numerical breakdowns are withheld. Only the parent prefix `/services/` is disclosed.
+
+The broader historical record supports a qualitative difference in outcomes between path groups at reviewed checkpoints. It also records some URL non-observations in search results outside the affected group at those historical checkpoints; these are not verified inspection exclusions. The author subsequently clarified that all currently active, index-intended URLs outside the affected group are now indexed and that new or updated pages outside it generally obtain indexing quickly. This is a current author-reported operational observation, not an independently verified contemporary census or a measured distribution of indexing latency. Historical search-result non-observations do not contradict this later reported state. The contrast makes a site-wide crawl-capacity problem a less compelling primary explanation, although actual crawl capacity and URL-specific demand were not measured. Moreover, the old URL histories of the relocated pages are not uniformly absent from search results: at least some relocated content had a source URL marked indexed in the exploratory register. Destination observations consequently cannot be interpreted uniformly as first-ever indexing of previously excluded content.
+
+The migration observations are compatible with a path-group-associated crawling or indexing difference. They are also compatible with rediscovery of the new URL, existing content or URL history, changes in redirect and canonical signals, internal-link discovery, or timing of indexing requests. The available evidence does not establish that content, templates, link signals, or all technical variables remained unchanged through relocation.
+
+The earlier HTTP, routing and directive audits did not establish a current blanket blocking rule for the sampled child URLs after reviewed remediation work. This does not invalidate documented historical technical defects, nor does it exclude intermittent or unobserved behavior. P05 was itself reported indexed within the original child group, and the parent hub P01 was reported indexed. These outcomes weaken a universal exclusion hypothesis.
+
+### 6.2 Distinguishing the path-group effect from the literal label `services`
+
+Two hypotheses must be evaluated separately:
+
+- **Path-group-associated behavior:** the `/services/` URL group may share historical, architectural, discovery or processing characteristics associated with less frequent confirmed ordinary crawling or different indexing outcomes. This remains a priority for investigation.
+- **Literal directory-label effect:** the spelling or semantic meaning of the directory label `services` itself is hypothesized to adversely affect crawling or index selection. No causal evidence isolates that text string. Google's URL guidance recommends logical, readable URL structures [6]; it does not establish a prohibition applicable to the label studied here.
+
+A relocation changes the URL identity, not merely a word in isolation. Google documents signal updates and reprocessing during URL migrations [7]. Its description of crawl demand includes URL inventory and URL-related signals [8]. Requesting indexing can facilitate discovery but does not guarantee inclusion [5]. These general references motivate competing explanations, not a finding about this website.
+
+P07 is a separate diagnostic scenario: a later-added child retained a stored historical 404 after a successful live inspection. A recorded 404 on a child of this path group is relevant to historical retrieval, whereas a current successful live fetch does not establish ordinary recrawling or indexing [1, 9]. It is not evidence that the literal path label produces 404 responses.
+
+The appropriate interim conclusion is that association with the `/services/` path is an open, testable hypothesis with suggestive comparative observations. The semantic or lexical explanation remains unestablished. Neither the correctness of all on-page factors nor a causal effect of changing the path has been demonstrated.
 
 ## 7. Hypotheses and findings
 
@@ -272,9 +306,10 @@ The findings do not establish whether ordinary crawl scheduling, post-crawl deci
 - Single-site observational investigation; no independent cross-platform experimental comparison was completed.
 - Discrete inspection snapshots cannot establish the exact time or complete sequence of unobserved crawl and indexing events.
 - Historical log archives and complete crawler-verification artifacts are incomplete. Normal crawl absence cannot be inferred from missing entries alone.
-- Initial investigation records did not retain exact dates for every early action. The edition uses relative time for documented checkpoints only.
+- Exploratory monitoring started on 31 May 2026 and detailed URL Inspection recording on 2 August 2026. Not every early action has an exact date or precise inspection category. The structured observations use elapsed days relative to the latter baseline.
 - Multiple technical, content and linking interventions overlapped with ongoing website operations; no controlled counterfactual is available.
 - Complete post-remediation validation of all legacy URL variants, infrastructure-output equivalence, continuous sitemap availability and metadata accuracy was not established.
+- The exploratory register uses manual search-result observations, non-uniform coverage and a broader group of URLs. A search-result absence is not a confirmed historical index exclusion, and the early categories cannot be converted to precise inspection statuses. Relocation observations cannot isolate the effects of URL identity, migration signals, prior indexing, content, discovery or timing. They do not alter the primary 146-day monitoring series.
 - No causal effect, ranking improvement, search traffic growth, conversion outcome or business uplift is asserted.
 - Public evidence is minimized. There is no public mapping from IDs to URLs, raw log archive, or private configuration, limiting independent reproduction.
 - This report is an edited public edition of historical research records. Tests were not independently repeated for this publication and no external peer review is claimed.
@@ -289,6 +324,7 @@ The following are methodological priorities rather than a disclosure of internal
 - Can equivalent observations of page content, link structure and search intent quantify differences between the indexed and unresolved children?
 - How stable are sitemap availability, response behavior and metadata quality across repeated checkpoints?
 - Where practical, can future interventions be evaluated with a documented baseline and fewer simultaneous variables?
+- Can a prospective comparison of genuinely distinct, comparable new pages across the `/services/` and alternative path groups control for publication timing, navigation exposure, sitemap behavior, HTTP responses, canonicals and indexing-request policy, and record time to first verified ordinary crawl and first observed index inclusion?
 
 Future editions should extend the observations and revise the hypothesis register only when supporting evidence warrants a change.
 
@@ -298,7 +334,7 @@ The research identified historical technical problems and refined the diagnostic
 
 The central contribution is the separation of technical accessibility, discovery, verified ordinary crawler activity, canonical processing and index inclusion. The research also demonstrates how an initial assumption about crawler activity can change when evidence coverage and attribution are examined more carefully.
 
-Whether the remaining URLs are infrequently selected for ordinary crawling or receive crawl and processing activity not adequately captured by the available evidence remains an open question. The investigation is therefore presented as a living case study, with its conclusions limited to the documented findings.
+Whether the remaining URLs are infrequently selected for ordinary crawling or receive crawl and processing activity not adequately captured by the available evidence remains an open question. Association with the `/services/` path group warrants further investigation; the literal word `services` has not been identified as a causal factor. The investigation is therefore presented as a living case study, with its conclusions limited to the documented findings.
 
 ## References
 
@@ -309,7 +345,12 @@ These official interpretive sources explain general diagnostic and search behavi
 3. [Google Search Central: Specify canonical URLs](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls)
 4. [Google Crawling Infrastructure: Verify requests from Google crawlers and fetchers](https://developers.google.com/crawling/docs/crawlers-fetchers/verify-google-requests)
 5. [Google Search Central: Ask Google to recrawl your website](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)
+6. [Google Search Central: URL structure best practices](https://developers.google.com/search/docs/crawling-indexing/url-structure)
+7. [Google Search Central: Site moves with URL changes](https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes)
+8. [Google Crawling Infrastructure: Crawl budget management](https://developers.google.com/crawling/docs/crawl-budget)
+9. [Google Crawling Infrastructure: HTTP status codes](https://developers.google.com/crawling/docs/troubleshooting/http-status-codes)
+10. [Google Search Central: Google Search operators and their limits](https://developers.google.com/search/docs/monitor-debug/search-operators)
 
 ---
 
-**Research status:** In progress · **Edition:** v0.1.0 · **Observation cutoff:** Relative day 146.
+**Research status:** In progress · **Edition:** v0.1.2 · **Observation cutoff:** Structured day 146 (overall day 209).

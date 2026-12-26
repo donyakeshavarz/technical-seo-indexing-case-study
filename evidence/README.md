@@ -12,6 +12,7 @@ This repository contains de-identified derived evidence and descriptions of supp
 | E06 | Historical redirect audit and remediation record | General technical finding, without route examples or configuration |
 | E07 | Stored-versus-live inspection comparison | Coded page observations and summarized comparison |
 | E08 | Historical implementation and monitoring record | [Relative research timeline](../docs/research-timeline.md) |
+| E09 | Manually maintained exploratory monitoring register beginning 31 May 2026, author-reported current indexing conditions, and URL relocation history | Qualitative summary of exploratory search-result observations (not equivalent to precise URL Inspection categories), path-group comparison, author-reported current conditions, and destination observations; only the `/services/` parent prefix is disclosed; no original CSV, full URLs, child slugs, other path names, individual observation dates, supplementary row-level records or extra numerical breakdowns |
 
 These IDs identify evidence groups, not the original internal evidence catalog.
 

@@ -1,8 +1,10 @@
 # Dataset documentation
 
-This directory contains the de-identified monitoring record and three historical sitemap response measurements. No real page addresses, domain names, actual calendar dates, raw logs or private configuration are present.
+This directory contains the de-identified monitoring record and three historical sitemap response measurements. No real page addresses, domain names, individual observation dates within the data files, raw logs or private configuration are present.
 
 ## Indexing history
+
+The overall study began on 31 May 2026; the exploratory register recorded search-result visibility rather than precise URL Inspection categories and is not included in this dataset. The structured diagnostic period began on 2 August 2026 (day 0) and spans 146 elapsed days within the overall 209-day research interval. The exploratory `De index` label means not observed in search results; it does not correspond to a structured diagnostic code.
 
 [indexing-history.csv](indexing-history.csv) is a wide-format UTF-8 CSV. One row is a recorded observation, not necessarily a fresh inspection of every cell.
 
@@ -10,7 +12,7 @@ This directory contains the de-identified monitoring record and three historical
 | --- | --- |
 | observation_id | Unique ordered row identifier, O01–O35 |
 | checkpoint_id | Unique monitoring-date identifier, C01–C34 |
-| elapsed_day | Elapsed calendar days from systematic monitoring baseline (day 0); exact calendar dates withheld |
+| elapsed_day | Elapsed calendar days from structured monitoring baseline (day 0 = 2 August 2026); individual dates omitted from CSV |
 | within_checkpoint | initial = baseline record for that checkpoint; later = additional same-checkpoint update |
 | P01–P07 | Recorded stored inspection category for each coded URL |
 
@@ -68,4 +70,4 @@ Values: 178, 215 and 136 ms; all three recorded HTTP 200. The three observations
 
 ## Confidentiality
 
-The original page mapping, calendar dates and unredacted artifacts are kept outside the public repository. These files allow readers to reproduce the reported summaries and visualizations, not to reproduce the website's historical operating conditions or independently verify every primary source.
+The original page mapping, individual observation dates and unredacted artifacts are kept outside the public repository. The two research-phase start dates are disclosed for methodological context. These files allow readers to reproduce the reported summaries and visualizations, not to reproduce the website's historical operating conditions or independently verify every primary source.

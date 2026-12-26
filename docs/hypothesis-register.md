@@ -1,6 +1,6 @@
 # Hypothesis register
 
-Assessments describe the evidence available at the final recorded checkpoint (day 146). No numerical confidence scores or causal claims are assigned.
+Assessments distinguish exploratory search-result observations beginning 31 May 2026 from the primary structured URL Inspection record beginning 2 August 2026 and ending at structured day 146 (overall research day 209). No numerical confidence scores or causal claims are assigned.
 
 | Hypothesis | Interim assessment | Supporting or qualifying evidence | Potential discriminating check |
 | --- | --- | --- | --- |
@@ -22,5 +22,7 @@ Assessments describe the evidence available at the final recorded checkpoint (da
 | Report lag or omitted inspection fields | Interpretive limitation | Stored and live reports and missing fields can differ | Maintain versioned observations without inferring causation |
 | P07 reprocessing after historical unavailable response | Open, separate scenario | Stored 404 persisted after successful live test | Compare later verified crawl and stored status |
 | Site-wide platform change | Too early to assess | A later architecture change was reported; no independent measured impact | Establish before/after public-output and crawl evidence |
+| Crawl or indexing difference associated with the `/services/` path group | Open; priority for investigation | Exploratory search-result comparisons, author-reported rapid indexing across other current active pages, and relocated destination observations; historical search-result non-observations and previously reported source indexing qualify the pattern | Prospectively compare genuinely distinct, matched new pages across path groups with equivalent publication and discovery conditions |
+| Literal directory-label effect (`services`) | Unestablished; distinct from path-group association | No literal-string isolation; P01 and P05 indexed, and relocation changes URL identity and potentially other signals | Seek reproducible evidence that distinguishes label text from group history and routing, rather than inferring it from migration |
 
-The leading question remains whether the unresolved original child pages are selected infrequently for ordinary Search crawling, or whether normal crawl and processing events outside the available evidence are followed by canonical or index-selection decisions.
+The leading question remains whether the unresolved original child pages are selected infrequently for ordinary Search crawling, or whether normal crawl and processing events outside the available evidence are followed by canonical or index-selection decisions. Path-group association is a prospective comparative research question; the literal label is not an established mechanism. See section 6 of the [case study](../CASE-STUDY.md).
