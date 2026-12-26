@@ -1,0 +1,4 @@
+endpoint_id,check_type,http_status,response_time_ms
+S01,immediate_post_refactor,200,178
+S02,immediate_post_refactor,200,215
+S03,immediate_post_refactor,200,136
